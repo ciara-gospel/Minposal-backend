@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
@@ -10,37 +10,43 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  // Logique pour l'inscription
+  // Logique pour l'inscription (Restriction : Une seule fois par email)
   async register(userData: Record<string, any>) {
+    // 1. Vérifier si l'utilisateur existe déjà avant toute opération
+    const existingUser = await this.usersService.findByEmail(userData.email);
+    
+    if (existingUser) {
+      // On renvoie une erreur 409 (Conflict) si l'email est déjà pris
+      throw new ConflictException('Cet utilisateur est déjà enregistré.');
+    }
+
     const password = userData.password as string;
-    // On hache le mot de passe avant de l'enregistrer
+    // 2. On hache le mot de passe seulement si l'utilisateur est nouveau
     const hashedPassword = await bcrypt.hash(password, 10);
     
     return this.usersService.create({
       ...userData,
       password: hashedPassword,
+      role: userData.role || 'MEMBRE',
     });
   }
 
-  // Logique pour la connexion
+  // Logique pour la connexion (Peut login autant de fois qu'il veut)
   async login(email: string, pass: string) {
     const user = await this.usersService.findByEmail(email);
     
-    // On vérifie l'utilisateur ET l'existence du mot de passe (pour TS)
     if (!user || !user.password) {
       throw new UnauthorizedException('Identifiants invalides');
     }
 
-    // Ici, TS sait que user.password est un string grâce au check ci-dessus
     const isMatch = await bcrypt.compare(pass, user.password);
     
     if (!isMatch) {
       throw new UnauthorizedException('Identifiants invalides');
     }
 
-    // On prépare le payload du JWT
     const payload = { 
-      sub: (user as any)._id, // Cast temporaire car Mongo renvoie un ObjectId
+      sub: (user as any)._id,
       email: user.email, 
       role: user.role 
     };

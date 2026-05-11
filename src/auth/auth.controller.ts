@@ -12,7 +12,7 @@ export class AuthController {
 
   @HttpCode(HttpStatus.OK)
   @Post('login')
-  async login(@Body() credentials: { email: string; pass: string }) {
-    return this.authService.login(credentials.email, credentials.pass);
+  async login(@Body() credentials: { email: string; password: string }) {
+    return this.authService.login(credentials.email, credentials.password);
   }
 }

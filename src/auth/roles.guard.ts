@@ -14,19 +14,21 @@ export class RolesGuard implements CanActivate {
       context.getClass(),
     ]);
     
+    // Si la route n'a pas le décorateur @Roles(), on laisse passer
     if (!requiredRoles) {
-      return true; // Si aucun rôle n'est spécifié, la route est publique (ou gérée par JWT seul)
+      return true;
     }
 
-    const { user } = context.switchToHttp().getRequest();
-    
-    // On vérifie si l'utilisateur a l'un des rôles requis
-    const hasRole = requiredRoles.some((role) => user.role?.includes(role));
+    const request = context.switchToHttp().getRequest();
+    const user = request.user; // Injecté par JwtAuthGuard + JwtStrategy
+
+    // CORRECTION : Égalité stricte (ex: "ADMIN" === "ADMIN")
+    const hasRole = requiredRoles.some((role) => user?.role?.toUpperCase() === role?.toUpperCase());
     
     if (!hasRole) {
       throw new ForbiddenException("Vous n'avez pas les permissions pour accéder à cette ressource.");
     }
     
-    return hasRole;
+    return true; 
   }
 }

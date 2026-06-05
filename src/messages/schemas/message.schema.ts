@@ -9,8 +9,11 @@ export class Message extends Document {
   @Prop({ required: true })
   contenu!: string;
 
-  @Prop({ default: 'TEXTE', enum: ['TEXTE', 'PRIERE', 'ANNONCE'] })
+  @Prop({ default: 'TEXTE', enum: ['TEXTE', 'PRIERE', 'ANNONCE', 'AUDIO'] })
   type!: string;
+
+  @Prop({ required: false })
+  duration?: number; // in seconds
 }
 
 export const MessageSchema = SchemaFactory.createForClass(Message);

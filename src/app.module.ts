@@ -6,7 +6,7 @@ import { UsersModule } from './users/users.module';
 import { AudiosModule } from './audios/audios.module';
 import { ProgrammeModule } from './programme/programme.module';
 import { TransactionsModule } from './transactions/transactions.module';
-import { MessagesModule } from './messages/messages.module';
+import { MessageModule } from './messages/message.module';
 
 @Module({
   imports: [
@@ -17,7 +17,7 @@ import { MessagesModule } from './messages/messages.module';
     AudiosModule,
     ProgrammeModule,
     TransactionsModule,
-    MessagesModule,
+    MessageModule,
   ],
 })
 export class AppModule {}

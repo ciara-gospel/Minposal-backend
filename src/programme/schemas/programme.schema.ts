@@ -2,7 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
 @Schema({ timestamps: true })
-export class Program extends Document {
+export class Programme extends Document {
   @Prop({ required: true })
   titre!: string;
 
@@ -15,10 +15,10 @@ export class Program extends Document {
   @Prop({ required: true })
   dateFin!: Date;
 
-  @Prop({ 
-    required: true, 
+  @Prop({
+    required: true,
     enum: ['CULTE', 'REPETITION', 'EVANGELISATION', 'CONCERT', 'AUTRE'],
-    default: 'CULTE' 
+    default: 'CULTE',
   })
   type!: string;
 
@@ -29,4 +29,4 @@ export class Program extends Document {
   videoUrl!: string; // Lien vers le stream (YouTube/Facebook) si isLive est vrai
 }
 
-export const ProgramSchema = SchemaFactory.createForClass(Program);
+export const ProgrammeSchema = SchemaFactory.createForClass(Programme);

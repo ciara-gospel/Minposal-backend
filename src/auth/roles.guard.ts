@@ -13,7 +13,7 @@ export class RolesGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ]);
-    
+
     // Si la route n'a pas le décorateur @Roles(), on laisse passer
     if (!requiredRoles) {
       return true;
@@ -24,11 +24,13 @@ export class RolesGuard implements CanActivate {
 
     // CORRECTION : Égalité stricte (ex: "ADMIN" === "ADMIN")
     const hasRole = requiredRoles.some((role) => user?.role?.toUpperCase() === role?.toUpperCase());
-    
+
     if (!hasRole) {
-      throw new ForbiddenException("Vous n'avez pas les permissions pour accéder à cette ressource.");
+      throw new ForbiddenException(
+        "Vous n'avez pas les permissions pour accéder à cette ressource.",
+      );
     }
-    
-    return true; 
+
+    return true;
   }
 }

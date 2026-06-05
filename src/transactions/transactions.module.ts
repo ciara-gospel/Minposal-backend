@@ -5,13 +5,10 @@ import { Transaction, TransactionSchema } from './schemas/transaction.schema';
 import { TransactionsService } from './transactions.service';
 import { TransactionsController } from './transactions.controller';
 
-
 @Module({
   imports: [
     // On lie le schéma à la collection dans MongoDB
-    MongooseModule.forFeature([
-      { name: Transaction.name, schema: TransactionSchema }
-    ]),
+    MongooseModule.forFeature([{ name: Transaction.name, schema: TransactionSchema }]),
   ],
   controllers: [TransactionsController],
   providers: [TransactionsService],

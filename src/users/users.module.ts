@@ -5,9 +5,9 @@ import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
 
 @Module({
-    imports: [MongooseModule.forFeature([{ name: User.name, schema: UserSchema }])],
-    exports: [MongooseModule, UsersService],
-    controllers: [UsersController],
-    providers: [UsersService]
+  imports: [MongooseModule.forFeature([{ name: User.name, schema: UserSchema }])],
+  exports: [MongooseModule, UsersService],
+  controllers: [UsersController],
+  providers: [UsersService],
 })
 export class UsersModule {}

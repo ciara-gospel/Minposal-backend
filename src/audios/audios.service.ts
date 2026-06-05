@@ -5,7 +5,5 @@ import { Audio } from './schemas/audio.schema';
 
 @Injectable()
 export class AudiosService {
-  constructor(
-    @InjectModel(Audio.name) private audioModel: Model<Audio>,
-  ) {}
+  constructor(@InjectModel(Audio.name) private audioModel: Model<Audio>) {}
 }
